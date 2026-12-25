@@ -62,7 +62,8 @@ MENU = [
 ]
 
 
-def sablon(yol: str, baslik: str, aciklama: str, govde: str, kok: str) -> str:
+def sablon(yol: str, baslik: str, aciklama: str, govde: str, kok: str, gizli: bool = False) -> str:
+    robots = '\n<meta name="robots" content="noindex">' if gizli else ""
     menu = "".join(
         f'<a href="{kok}{h.lstrip("/")}"' + (' aria-current="page"' if h == yol else "") + f">{a}</a>"
         for h, a in MENU
@@ -81,7 +82,7 @@ def sablon(yol: str, baslik: str, aciklama: str, govde: str, kok: str) -> str:
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITE}{yol}">
 <meta property="og:image" content="{SITE}/img/logo-512.png">
-<meta name="theme-color" content="#5A3E8E">
+<meta name="theme-color" content="#5A3E8E">{robots}
 <link rel="icon" href="{kok}img/sikke.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{kok}img/sikke-256.png">
 <link rel="preload" href="{kok}fonts/Lora-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -154,12 +155,14 @@ def uret():
         govde = re.sub(r"\{\{wa:([^}]+)\}\}", lambda m: wa(m.group(1)), govde)
         govde = (govde.replace("{{kok}}", kok).replace("{{tel}}", TEL).replace("{{tel_link}}", TEL_LINK)
                  .replace("{{info}}", INFO).replace("{{destek}}", DESTEK))
-        html = sablon(yol, bilgi["baslik"], bilgi["aciklama"], govde.strip(), kok)
+        gizli = bilgi.get("gizli") == "evet" or yol == "/404.html"
+        html = sablon(yol, bilgi["baslik"], bilgi["aciklama"], govde.strip(), kok, gizli)
         if yol == "/404.html":
             hedef = KOK / "404.html"
         else:
             hedef = KOK / yol.strip("/") / "index.html" if yol != "/" else KOK / "index.html"
-            adresler.append(yol)
+            if not gizli:
+                adresler.append(yol)
         hedef.parent.mkdir(parents=True, exist_ok=True)
         hedef.write_text(html, encoding="utf-8")
         print("yazıldı:", hedef.relative_to(KOK))

@@ -1,0 +1,33 @@
+yol: /onay/
+baslik: E-posta onayı
+aciklama: Moneta Rezervasyon e-posta onayı.
+gizli: evet
+---
+<section class="bolum">
+  <div class="kap metin ortala">
+    <div id="tamam">
+      <img src="{{kok}}img/sikke.svg" alt="" width="110" height="110">
+      <h1>E-postanız onaylandı</h1>
+      <p>Teşekkürler! Şimdi <strong>Moneta Rezervasyon</strong> uygulamasına dönüp e-postanız ve şifrenizle giriş yapabilirsiniz.</p>
+      <p class="soluk">Bu sayfayı kapatabilirsiniz.</p>
+    </div>
+    <div id="hata" hidden>
+      <img src="{{kok}}img/sikke.svg" alt="" width="110" height="110">
+      <h1>Bağlantı geçersiz</h1>
+      <p>Onay bağlantısının süresi dolmuş ya da daha önce kullanılmış olabilir. Uygulamada giriş yapmayı deneyin; olmazsa bize yazın, hemen yardımcı olalım.</p>
+      <div class="dugmeler" style="justify-content:center">
+        <a class="dugme mor" href="{{wa:Merhaba, Moneta Rezervasyon e-posta onay bağlantım çalışmadı.}}">{{simge:whatsapp}} WhatsApp'tan yazın</a>
+        <a class="dugme cerceve" href="mailto:{{destek}}?subject=E-posta onayı">{{simge:eposta}} {{destek}}</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  // Supabase onay bağlantısı hata olursa adresin sonuna "error=..." ekler.
+  // Adresteki oturum bilgisi bu sayfada kullanılmaz ve hemen silinir.
+  (function () {
+    var h = location.hash + location.search;
+    if (/error/.test(h)) { document.getElementById('tamam').hidden = true; document.getElementById('hata').hidden = false; }
+    if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+  })();
+</script>
