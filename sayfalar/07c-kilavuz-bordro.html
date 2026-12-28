@@ -1,0 +1,92 @@
+yol: /kilavuzlar/bordro/
+baslik: İşçi Bordro kullanım kılavuzu
+aciklama: Moneta İşçi Bordro kurulum ve kullanım kılavuzu: işçi kartı, kesintiler, puantaj, bordro, raporlar, yedek ve lisans.
+---
+<section class="bolum">
+  <div class="kap metin">
+    <span class="etiket-ust" style="color:var(--altin)">Kılavuz</span>
+    <h1>İşçi Bordro kullanım kılavuzu</h1>
+    <p class="soluk">Özel işletmeler için kısa ve adım adım yazılmıştır.</p>
+
+    <nav class="icindekiler" aria-label="İçindekiler">
+      <strong>İçindekiler</strong>
+      <ol>
+        <li><a href="#kurulum">Kurulum ve ilk açılış</a></li>
+        <li><a href="#hazirlik">Bir kez yapılacaklar</a></li>
+        <li><a href="#isci">İşçi ekleme</a></li>
+        <li><a href="#kesinti">Kesintiler</a></li>
+        <li><a href="#aylik">Her ay yapılacaklar</a></li>
+        <li><a href="#yedek">Yedek</a></li>
+        <li><a href="#lisans">Deneme süresi ve lisans</a></li>
+        <li><a href="#sss">Sık sorulanlar</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="kurulum">1. Kurulum ve ilk açılış</h2>
+    <p>Windows 10 ya da 11 yeterlidir. Başka bir program kurmanız gerekmez.</p>
+    <ol class="adim">
+      <li><a href="{{kok}}bordro/#isci">İndirdiğiniz</a> zip dosyasına sağ tıklayıp <strong>Tümünü ayıkla</strong> deyin. İçindeki <strong>Moneta-Maas-Bordro-Kurulum.exe</strong> dosyasına çift tıklayın.</li>
+      <li>Windows "kişisel bilgisayarınızı korudu" derse <strong>Ek bilgi</strong>'ye, sonra <strong>Yine de çalıştır</strong>'a basın.</li>
+      <li><strong>İleri</strong> ile bitirin. Masaüstünde <strong>Moneta Maaş Bordro</strong> simgesi çıkar.</li>
+      <li>İlk açılışta kullanıcı adınızı ve şifrenizi siz belirlersiniz. <strong>Şifreyi bir yere yazın.</strong></li>
+    </ol>
+    <div class="bilgi">Yeni sürümü eskisinin üstüne kurun. Kayıtlarınız ve lisansınız kalır.</div>
+
+    <h2 id="hazirlik">2. Bir kez yapılacaklar</h2>
+    <ol class="adim">
+      <li><strong>Ortak Bilgiler › Kurum Bilgileri ve Logo:</strong> işletmenizin adını, vergi numarasını ve SGK işyeri numarasını yazın. SGK işyeri dönemi "Takvim ayı" olsun.</li>
+      <li><strong>Ortak Bilgiler › Birimler:</strong> en az bir birim ekleyin (örneğin Merkez).</li>
+      <li><strong>Rakamları kontrol edin:</strong> 2026 ve 2027 asgari ücreti ile SGK oranları ve 2026 gelir vergisi dilimleri hazır gelir. Eksik bir rakam varsa Ana Sayfa'da uyarı görürsünüz.</li>
+    </ol>
+
+    <h2 id="isci">3. İşçi ekleme</h2>
+    <ol class="adim">
+      <li><strong>Personel Kartları</strong>'ndan yeni işçi açın: T.C. kimlik no, ad, soyad, doğum tarihi.</li>
+      <li><strong>Görev</strong> sekmesinde işe giriş tarihini, maaş tipini ("İşçi") ve birimi girin. Ücret şekli "Asgari ücret" gelir.</li>
+      <li><strong>SGK</strong> ve <strong>Banka</strong> sekmelerini doldurun.</li>
+    </ol>
+
+    <h2 id="kesinti">4. Kesintiler</h2>
+    <div class="tablo-kap"><table class="tablo">
+      <tr><th>Ne?</th><th>Nereye girilir?</th></tr>
+      <tr><td>Her ay süren: BES, aylık nafaka, özel sigorta</td><td>İşçinin kartı › <strong>Kesinti</strong>. BES için "Yüzde" seçip oranı yazın.</td></tr>
+      <tr><td>Toplamı belli, taksitle biten: avans, icra, nafaka borcu, personel borcu</td><td>İşçinin kartı › <strong>Borç</strong>. Toplam borcu ve aylık kesintiyi yazın. Bitince kendiliğinden durur.</td></tr>
+    </table></div>
+    <img class="ekran" src="{{kok}}img/bordro/borc.png" alt="İşçi kartında borç ve avans girişi">
+    <div class="not"><strong>İcra:</strong> Netin dörtte biri kesilecekse "Yüzde" seçip 25 yazın. Kesilecek tutar için her zaman icra dairesinin yazısına bakın.</div>
+
+    <h2 id="aylik">5. Her ay yapılacaklar</h2>
+    <ol class="adim">
+      <li><strong>Dönem açın:</strong> Ortak Bilgiler › Dönemler. Ayı seçip ekleyin.</li>
+      <li><strong>Puantaj:</strong> yalnızca eksik günü, izni ya da mesaisi olanlar için girin. Girilmeyen işçi tam çalıştı sayılır.</li>
+      <li><strong>Bordro Hazırlama:</strong> işçileri seçip <strong>Hesapla</strong>'ya basın. Ünlem işaretinin üzerine gelince notu okursunuz.</li>
+      <li>Kontrol edip bordroları <strong>kilitleyin</strong>. Kilitli bordro değişmez.</li>
+      <li><strong>Raporlar:</strong> ücret bordrosu, pusula, banka listesi, kesinti listesi.</li>
+    </ol>
+    <img class="ekran" src="{{kok}}img/bordro/bordro.png" alt="Hesaplanmış bir bordro">
+
+    <h2 id="yedek">6. Yedek</h2>
+    <p>Program açıkken her gün kendiliğinden yedek alır. Eski güne dönmek için <strong>Yönetim › Yedekler</strong> listesinden <strong>Geri yükle</strong>'ye basın.</p>
+    <div class="not"><strong>Bilgisayar bozulursa:</strong> Yedekler de aynı bilgisayardadır. Haftada bir <strong>Yönetim › Yedekler</strong> sayfasındaki dosyayı USB belleğe kopyalayın.</div>
+
+    <h2 id="lisans">7. Deneme süresi ve lisans</h2>
+    <p>Program 30 gün boyunca ücretsiz çalışır. Kalan gün sol altta yazar, çıktıların üzerinde "deneme sürümü" ibaresi bulunur. Devam etmek için:</p>
+    <ol class="adim">
+      <li><strong>Yönetim › Lisans</strong> sayfasındaki <strong>bilgisayar kodunu</strong> bize gönderin ({{tel}}, WhatsApp).</li>
+      <li>Size gönderdiğimiz <strong>lisans.dat</strong> dosyasını aynı sayfadan yükleyin.</li>
+    </ol>
+    <p>Süre bitse de kayıtlarınız silinmez.</p>
+
+    <h2 id="sss">8. Sık sorulanlar</h2>
+    <h3>İnternet olmadan çalışır mı?</h3>
+    <p>Evet. Kayıtlarınız kendi bilgisayarınızda durur.</p>
+    <h3>Pencereyi kapattım, program çalışıyor mu?</h3>
+    <p>Evet, günlük yedek için arka planda çalışır. Simgeye basınca yeniden açılır ve şifrenizi sorar.</p>
+    <h3>Program açılmıyor, ne yapmalıyım?</h3>
+    <p>Bilgisayarı yeniden başlatıp simgeye tekrar basın. Sorun sürerse bizi arayın.</p>
+    <h3>Kamu kurumuyuz, memur bordrosu var mı?</h3>
+    <p>Var. Kamu sürümünün demosu için <a href="{{kok}}iletisim/">irtibata geçiniz</a>.</p>
+    <h3>Bir sorun yaşarsam?</h3>
+    <p>{{tel}} numarasından ya da <a href="mailto:{{destek}}">{{destek}}</a> adresinden bize ulaşın.</p>
+  </div>
+</section>
