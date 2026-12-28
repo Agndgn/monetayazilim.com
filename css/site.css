@@ -155,3 +155,5 @@ a.kart:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(60,40,90
 .alt li { margin: 6px 0; }
 .alt .telif { border-top: 1px solid rgba(255,255,255,.15); margin-top: 32px; padding-top: 18px; font-size: 14px; color: #B9AED0; }
 .alt .marka { color: #fff; }
+.ekran { display: block; width: 100%; height: auto; border: 1px solid #DDD6EA; border-radius: 10px; margin: 18px auto; }
+.ekran.dar { max-width: 520px; }
