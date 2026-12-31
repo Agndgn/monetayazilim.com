@@ -83,6 +83,8 @@ def sablon(yol: str, baslik: str, aciklama: str, govde: str, kok: str, gizli: bo
 <meta property="og:url" content="{SITE}{yol}">
 <meta property="og:image" content="{SITE}/img/logo-512.png">
 <meta name="theme-color" content="#5A3E8E">{robots}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="{kok}img/sikke-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="{kok}img/sikke.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{kok}img/sikke-256.png">
 <link rel="preload" href="{kok}fonts/Lora-Bold.woff2" as="font" type="font/woff2" crossorigin>
