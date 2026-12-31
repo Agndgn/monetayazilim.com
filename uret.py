@@ -55,7 +55,6 @@ def wa(metin: str) -> str:
 
 MENU = [
     ("/", "Ana sayfa"),
-    ("/rezervasyon/", "Rezervasyon"),
     ("/#yazilimlar", "Yazılımlar"),
     ("/kilavuzlar/", "Kılavuzlar"),
     ("/iletisim/", "İletişim"),
